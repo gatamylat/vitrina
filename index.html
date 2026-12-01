@@ -78,8 +78,8 @@ const toggleCases=$("#toggleCases");const visibleCases=()=>projects.filter(p=>!p
 function syncToggle(){const cases=visibleCases();toggleCases.hidden=!cases.length;toggleCases.textContent=cases.length&&cases.every(c=>c.open)?"Свернуть все":"Развернуть все";}
 toggleCases.addEventListener("click",()=>{const cases=visibleCases(),open=!cases.every(c=>c.open);cases.forEach(c=>c.open=open);syncToggle();});
 projects.forEach(p=>p.querySelector(".case").addEventListener("toggle",syncToggle));
-search.addEventListener("input",syncToggle);$(".filter").forEach(btn=>btn.addEventListener("click",syncToggle));applyFilters();syncToggle();
-let printState=null;window.addEventListener("beforeprint",()=>{if(printState)return;const details=$("details");printState=details.map(d=>[d,d.open]);details.forEach(d=>d.open=true);});window.addEventListener("afterprint",()=>{if(!printState)return;printState.forEach(([d,open])=>d.open=open);printState=null;syncToggle();});
+search.addEventListener("input",syncToggle);$$(".filter").forEach(btn=>btn.addEventListener("click",syncToggle));applyFilters();syncToggle();
+let printState=null;window.addEventListener("beforeprint",()=>{if(printState)return;const details=$$("details");printState=details.map(d=>[d,d.open]);details.forEach(d=>d.open=true);});window.addEventListener("afterprint",()=>{if(!printState)return;printState.forEach(([d,open])=>d.open=open);printState=null;syncToggle();});
 $("#free").addEventListener("input",e=>{const free=Number(e.target.value),issue=Math.min(24,14,free);$("#freeVal").textContent=free;$("#issue").textContent=issue;$("#buy").textContent=24-issue;});
 $$(".qc").forEach(c=>c.addEventListener("change",()=>{$("#qcCount").textContent="Проверено "+$$(".qc:checked").length+" из 3";}));
 </script></body></html>
